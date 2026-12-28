@@ -56,6 +56,3 @@ La première commande génère le dossier `android/`, absent du dépôt.
 - Pas de gestion des utilisateurs, ni d'annulation de vente.
 - APK signé avec la clé de test, non destiné au Play Store.
 
-## Utilisation de l'IA
-
-Ce projet a été développé avec l'assistance de Claude (Anthropic).
