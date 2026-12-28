@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'data/sqflite_shop_store.dart';
 import 'sync/sync_gateway.dart';

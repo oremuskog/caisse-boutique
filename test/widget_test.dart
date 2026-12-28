@@ -3,8 +3,8 @@ import 'package:caisse_boutique/domain/product.dart';
 import 'package:caisse_boutique/main.dart';
 import 'package:caisse_boutique/sync/sync_gateway.dart';
 import 'package:caisse_boutique/ui/shop_controller.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('vendre hors ligne puis synchroniser', (tester) async {
