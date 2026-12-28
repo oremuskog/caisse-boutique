@@ -31,7 +31,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         ),
       );
     }
-    final query = _query.toLowerCase();
+    final query = _query.trim().toLowerCase();
     final visible = controller.products
         .where((product) => product.name.toLowerCase().contains(query))
         .toList();
