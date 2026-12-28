@@ -37,4 +37,38 @@ void main() {
       findsNothing,
     );
   });
+
+  testWidgets('rechercher un produit sans tenir compte des majuscules', (
+    tester,
+  ) async {
+    final store = MemoryShopStore();
+    await store.addProduct(
+      Product(id: 'riz', name: 'Riz', priceFcfa: 4500, stock: 3),
+    );
+    await store.addProduct(
+      Product(id: 'sucre', name: 'Sucre', priceFcfa: 800, stock: 3),
+    );
+    final controller = ShopController(store, SimulatedSyncGateway());
+    await controller.load();
+    await tester.pumpWidget(ShopApp(controller: controller));
+    expect(find.text('Riz'), findsOneWidget);
+    expect(find.text('Sucre'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'RI');
+    await tester.pumpAndSettle();
+    expect(find.text('Riz'), findsOneWidget);
+    expect(find.text('Sucre'), findsNothing);
+    expect(find.text('Aucun produit trouvé'), findsNothing);
+
+    await tester.tap(find.byTooltip('Ajouter Riz'));
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Aucun produit trouvé'), findsOneWidget);
+    expect(find.text('Riz'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pumpAndSettle();
+    expect(find.text('Sucre'), findsOneWidget);
+    expect(find.text('Encaisser 4 500 FCFA'), findsOneWidget);
+  });
 }

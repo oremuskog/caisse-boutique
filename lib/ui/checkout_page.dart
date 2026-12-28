@@ -5,13 +5,21 @@ import '../domain/product.dart';
 import 'feedback.dart';
 import 'shop_controller.dart';
 
-class CheckoutPage extends StatelessWidget {
+class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key, required this.controller});
 
   final ShopController controller;
 
   @override
+  State<CheckoutPage> createState() => _CheckoutPageState();
+}
+
+class _CheckoutPageState extends State<CheckoutPage> {
+  String _query = '';
+
+  @override
   Widget build(BuildContext context) {
+    final controller = widget.controller;
     if (controller.products.isEmpty) {
       return const Center(
         child: Padding(
@@ -23,14 +31,30 @@ class CheckoutPage extends StatelessWidget {
         ),
       );
     }
+    final query = _query.toLowerCase();
+    final visible = controller.products
+        .where((product) => product.name.toLowerCase().contains(query))
+        .toList();
     return Column(
       children: [
-        Expanded(
-          child: ListView.builder(
-            itemCount: controller.products.length,
-            itemBuilder: (context, index) =>
-                _ProductRow(controller, controller.products[index]),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: TextField(
+            decoration: const InputDecoration(
+              labelText: 'Rechercher un produit',
+              prefixIcon: Icon(Icons.search),
+            ),
+            onChanged: (value) => setState(() => _query = value),
           ),
+        ),
+        Expanded(
+          child: visible.isEmpty
+              ? const Center(child: Text('Aucun produit trouvé'))
+              : ListView.builder(
+                  itemCount: visible.length,
+                  itemBuilder: (context, index) =>
+                      _ProductRow(controller, visible[index]),
+                ),
         ),
         _CheckoutBar(controller),
       ],
